@@ -36,8 +36,6 @@ function threatJsFilesAsJsx() {
  * The details are here: https://dev.vk.ru/mini-apps/development/on-demand-resources.
  */
 export default defineConfig({
-  base: '/TravelDiary/',
-
   plugins: [
     react(),
     threatJsFilesAsJsx(),
@@ -45,8 +43,13 @@ export default defineConfig({
     legacy({
       targets: ['defaults', 'not IE 11'],
     }),
+    
   ],
-
+  base: './',
+  build: {
+    outDir: 'build',
+    emptyOutDir: true
+  },
   // ДОБАВЬТЕ ЭТУ СЕКЦИЮ:
   server: {
     allowedHosts: [
@@ -65,7 +68,7 @@ export default defineConfig({
     },
   },
 
-  build: {
-    outDir: 'build',
-  },
+  // build: {
+  //   outDir: 'build',
+  // },
 });
